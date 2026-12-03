@@ -4,8 +4,8 @@ Professional Rails 8 website for BoostZone, an NSW-based IT services company ser
 
 ## Stack
 
-- Ruby 3.4.5
-- Rails 8.1.3
+- Ruby 3.4.13
+- Rails 8.1.4
 - PostgreSQL
 - Tailwind CSS
 - Stimulus + Importmap

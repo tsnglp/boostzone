@@ -4,9 +4,9 @@ BoostZone is a Rails 8.1 marketing website for an NSW-based IT services company.
 
 ## Stack
 
-- Ruby 3.4.5, Rails 8.1.3
+- Ruby 3.4.13, Rails 8.1.4
 - PostgreSQL (used only by Solid Queue/Cache/Cable — there is no app schema)
-- Tailwind CSS, Hotwire (Turbo + Stimulus), Importmap (no Node bundler)
+- Tailwind CSS v4 (via tailwindcss-rails), Hotwire (Turbo + Stimulus), Importmap (no Node bundler)
 
 ## Commands
 
