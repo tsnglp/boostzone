@@ -44,9 +44,15 @@ jobs:
           ssh-private-key: ${{ secrets.KAMAL_SSH_PRIVATE_KEY }}
 
       - name: Trust the droplet host key
+        env:
+          KAMAL_SSH_KNOWN_HOSTS: ${{ secrets.KAMAL_SSH_KNOWN_HOSTS }}
         run: |
-          ssh-keygen -R 209.38.89.31 || true
-          ssh-keyscan -H 209.38.89.31 >> ~/.ssh/known_hosts
+          test -n "$KAMAL_SSH_KNOWN_HOSTS"
+          if [ -f ~/.ssh/known_hosts ]; then
+            ssh-keygen -R 209.38.89.31 -f ~/.ssh/known_hosts
+          fi
+          printf '%s\n' "$KAMAL_SSH_KNOWN_HOSTS" >> ~/.ssh/known_hosts
+          ssh-keygen -F 209.38.89.31 -f ~/.ssh/known_hosts > /dev/null
 
       - name: Provide the Rails master key
         run: echo "${{ secrets.RAILS_MASTER_KEY }}" > config/master.key
